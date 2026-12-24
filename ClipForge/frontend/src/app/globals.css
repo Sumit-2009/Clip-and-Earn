@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Cascadia Mono", Consolas, monospace;
+
+  --color-ink-950: #0b0b0f;
+  --color-ink-925: #111116;
+  --color-ink-900: #15151c;
+  --color-ink-875: #17171f;
+  --color-ink-850: #21212b;
+  --color-ink-800: #292932;
+  --color-ink-750: #31313c;
+  --color-ink-700: #393946;
+  --color-ink-600: #595967;
+  --color-ink-500: #818192;
+  --color-ink-400: #9b9baa;
+  --color-ink-300: #b8b8c5;
+  --color-ink-200: #d2d2dc;
+  --color-ink-100: #f5f5f7;
+  --color-ink-50: #fafafa;
+
+  --color-ember-300: #c4b5fd;
+  --color-ember-400: #a78bfa;
+  --color-ember-500: #8b5cf6;
+  --color-ember-600: #7c3aed;
+  --color-ember-700: #6d28d9;
+
+  --color-ok: #22c55e;
+  --color-warn: #f5b544;
+  --color-bad: #ef4444;
+  --color-info: #64a8ff;
+
+  --radius-card: 10px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-ember-500) 45%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-700) transparent;
+}
+
+/* Component classes live in a layer so Tailwind utilities (pl-9, py-1.5, …) can override them. */
+@layer components {
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Inputs share one look */
+.field {
+  width: 100%;
+  background: var(--color-ink-925);
+  border: 1px solid var(--color-ink-700);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  color: var(--color-ink-100);
+  outline: none;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.field:focus {
+  border-color: var(--color-ember-500);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ember-500) 18%, transparent);
+}
+.field::placeholder {
+  color: var(--color-ink-500);
+}
+select.field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-400) 50%),
+    linear-gradient(135deg, var(--color-ink-400) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+
+input[type="range"].range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-ink-700);
+  outline: none;
+}
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-ink-50);
+  border: 3px solid var(--color-ember-500);
+  cursor: pointer;
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-ink-50);
+  border: 3px solid var(--color-ember-500);
+  cursor: pointer;
+}
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+.animate-indeterminate {
+  animation: indeterminate 1.3s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fade-up 160ms ease-out both;
+}

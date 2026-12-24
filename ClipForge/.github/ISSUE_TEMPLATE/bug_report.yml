@@ -1,0 +1,44 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't attach videos you don't have the rights to share.
+        Security problems go to the private advisory form (see SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. New Project → local file (MKV, 2 h, 1080p60)
+        2. Gaming Mode on, clip length 30 s
+        3. Export → YouTube Shorts
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Job log
+      description: Processing Queue → expand the job → copy the log (or the error details).
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: ClipForge version / commit
+      placeholder: e.g. main @ abc1234
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Copy from Settings → Hardware (OS, CPU, GPU + driver, FFmpeg version, Python, browser).
+    validations:
+      required: true

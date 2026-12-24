@@ -1,0 +1,15 @@
+backend/.venv/
+**/__pycache__/
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+*.log
+
+# Runtime data: SQLite DB, downloaded models, source videos, renders, exports
+data/
+
+# Secrets / local env
+.env
+.env.*
+.claude/settings.local.json
+release/

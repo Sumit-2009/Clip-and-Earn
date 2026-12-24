@@ -1,0 +1,4 @@
+# Installed only when an NVIDIA GPU is detected.
+# CTranslate2 ships cuDNN; cuBLAS 12 is provided by this wheel (DLLs are added to the
+# search path at runtime by app/cuda_env.py).
+nvidia-cublas-cu12==12.9.2.10

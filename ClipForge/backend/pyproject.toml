@@ -1,0 +1,30 @@
+[project]
+name = "clipforge-backend"
+version = "1.1.0"
+description = "ClipForge Studio local API: transcription, moment detection, reframing and rendering"
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle errors/warnings, import order, bugbear, pyupgrade
+select = ["F", "E", "W", "I", "B", "UP"]
+ignore = [
+    "E501",   # long lines are allowed where they keep a single expression readable
+    "E701",   # one-line `if x: y` used in a few tag tables
+    "E702",
+    "B008",   # FastAPI `Body(...)` defaults are idiomatic
+    "B905",   # zip() without strict= (py3.10 compat)
+    "E741",   # `l` as a throwaway name in short comprehensions
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
