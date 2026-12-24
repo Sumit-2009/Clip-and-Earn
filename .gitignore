@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+env/
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Build & generated artifacts
+.next/
+dist/
+build/
+release/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+
+# Runtime data
+data/
+.claude/settings.local.json
